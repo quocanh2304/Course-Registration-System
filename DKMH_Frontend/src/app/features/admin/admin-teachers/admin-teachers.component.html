@@ -1,0 +1,111 @@
+<div class="content">
+    <div class="info-card toolbar">
+        <h3>Danh sách giảng viên</h3>
+        <div class="toolbar-controls">
+            <select>
+                <option *ngFor="let khoa of khoas" [value]="khoa">{{ khoa }}</option>
+            </select>
+            <input type="text" placeholder="🔍 Tìm theo tên hoặc mã GV..." />
+            <button class="btn add-btn" (click)="currentGV = resetGiangVien()">
+                <span *ngIf="isEditMode">❌ Hủy sửa</span>
+                <span *ngIf="!isEditMode">➕ Thêm giảng viên</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="info-card teacher-table-container">
+        <table class="teacher-table">
+            <thead>
+                <tr>
+                    <th>Mã GV</th>
+                    <th>Họ và tên</th>
+                    <th>Khoa</th>
+                    <th>Chuyên ngành</th>
+                    <th>Số lớp dạy</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let gv of giangViens">
+                    <td>{{ gv.ma_gv }}</td>
+                    <td>{{ gv.ten_giang_vien }}</td>
+                    <td>{{ gv.nganh_day }}</td>
+                    <td>{{ gv.chuyen_nganh }}</td>
+                    <td>{{ gv.so_lop_day }}</td>
+                    <td>
+                        <span class="status" [ngClass]="getStatusClass(gv.trang_thai)">
+                            {{ gv.trang_thai }}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn edit" (click)="onEdit(gv)">✏️</button>
+                        <button class="btn delete" (click)="onDelete(gv.ma_gv)">🗑️</button>
+                    </td>
+                </tr>
+                <tr *ngIf="giangViens.length === 0">
+                    <td colspan="7" style="text-align: center;">Không có dữ liệu Giảng viên.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="info-card form-section">
+        <h3>{{ isEditMode ? 'Cập nhật giảng viên: ' + currentGV.ma_gv : 'Thêm giảng viên mới' }}</h3>
+        <form (ngSubmit)="onSubmit()">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Mã giảng viên:</label>
+                    <input type="text" placeholder="VD: GV003" name="ma_gv" [(ngModel)]="currentGV.ma_gv" [disabled]="isEditMode" required />
+                </div>
+                <div class="form-group">
+                    <label>Họ và tên:</label>
+                    <input type="text" placeholder="VD: ThS. Trần Quốc Anh" name="ten_giang_vien" [(ngModel)]="currentGV.ten_giang_vien" required />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Khoa (Ngành):</label>
+                    <select name="nganh_day" [(ngModel)]="currentGV.nganh_day" required>
+                        <option value="" disabled>-- Chọn khoa --</option>
+                        <option value="CNTT">CNTT</option>
+                        <option value="ATTT">ATTT</option>
+                        <option value="Khoa học máy tính">Khoa học máy tính</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Chuyên ngành:</label>
+                    <input type="text" placeholder="VD: Hệ thống thông tin" name="chuyen_nganh" [(ngModel)]="currentGV.chuyen_nganh" />
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" placeholder="VD: quocanh@uit.edu.vn" name="email" [(ngModel)]="currentGV.email" />
+                </div>
+                <div class="form-group">
+                    <label>Số điện thoại:</label>
+                    <input type="tel" placeholder="VD: 0901 234 567" name="so_dien_thoai" [(ngModel)]="currentGV.so_dien_thoai" />
+                </div>
+            </div>
+
+            <div class="form-row status-row">
+                <div class="form-group">
+                    <label>Trạng thái:</label>
+                    <select name="trang_thai" [(ngModel)]="currentGV.trang_thai">
+                        <option value="Đang dạy">Đang dạy</option>
+                        <option value="Tạm nghỉ">Tạm nghỉ</option>
+                        <option value="Đã nghỉ việc">Đã nghỉ việc</option>
+                    </select>
+                </div>
+                <div class="form-group empty-group"></div>
+            </div>
+
+            <button type="submit" class="btn save-btn">
+                💾 {{ isEditMode ? 'Cập nhật' : 'Thêm mới' }}
+            </button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,117 @@
+<div class="content">
+
+    <div class="info-card toolbar">
+        <h3>Quản lý Môn học</h3>
+        <button class="btn add-btn" (click)="openAddModal()">➕ Thêm Môn học</button>
+    </div>
+
+    <div class="info-card">
+        <h3>Danh sách Môn học</h3>
+
+        <div *ngIf="isLoading" class="alert alert-info">Đang tải dữ liệu môn học...</div>
+        <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+        <table class="subject-table" *ngIf="!isLoading && !errorMessage">
+            <thead>
+                <tr>
+                    <th>Mã HP</th>
+                    <th>Tên môn học</th>
+                    <th>Khối</th>
+                    <th>Loại</th>
+                    <th>Học kỳ</th>
+                    <th>Tín chỉ</th> 
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let sub of subjects">
+                    <td>{{ sub.ma_hoc_phan }}</td>
+                    <td>{{ sub.ten }}</td>
+                    <td>{{ sub.khoi }}</td>
+                    <td>{{ sub.loai }}</td>
+                    <td>{{ sub.hoc_ky }}</td>
+                    <td>{{ sub.so_tin_chi }}</td> 
+                    <td>
+                        <button class="btn edit" (click)="editSubject(sub)">✏️</button>
+                        <button class="btn delete" (click)="deleteSubject(sub.ma_hoc_phan)">🗑️</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal-backdrop" *ngIf="isAddModalOpen" (click)="closeAddModal()"></div>
+<div class="modal" [class.open]="isAddModalOpen">
+    <div class="modal-content">
+        <h3>➕ Thêm Môn học mới</h3>
+        
+        <form (ngSubmit)="submitAddForm()">
+            <div class="form-row">
+                <input [(ngModel)]="addFormModel.ma_hoc_phan" name="add_ma_hoc_phan" placeholder="Mã học phần" required />
+                <input [(ngModel)]="addFormModel.ten" name="add_ten" placeholder="Tên môn học" required />
+                <input [(ngModel)]="addFormModel.so_tin_chi" name="add_so_tin_chi" type="number" placeholder="Số tín chỉ" required />
+            </div>
+            
+            <div class="form-row">
+                <select [(ngModel)]="addFormModel.khoi" name="add_khoi" required>
+                    <option value="" disabled selected>Chọn Khối kiến thức</option>
+                    <option value="Đại cương">Đại cương</option>
+                    <option value="Cơ sở ngành">Cơ sở ngành</option>
+                    <option value="Chuyên ngành">Chuyên ngành</option>
+                </select>
+                <select [(ngModel)]="addFormModel.loai" name="add_loai" required>
+                    <option value="" disabled selected>Chọn Loại môn học</option>
+                    <option value="Bắt buộc">Bắt buộc</option>
+                    <option value="Tự chọn">Tự chọn</option>
+                </select>
+                <input [(ngModel)]="addFormModel.hoc_ky" name="add_hoc_ky" type="number" placeholder="Học kỳ" required />
+            </div>
+
+            <div class="form-row">
+                <input [(ngModel)]="selectedMaNganh" name="add_ma_nganh" placeholder="Mã Ngành (đích)" required />
+                <input [(ngModel)]="selectedMaChuyenNganh" name="add_ma_chuyen_nganh" placeholder="Mã Chuyên ngành (đích)" required />
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn cancel-btn" (click)="closeAddModal()">Hủy bỏ</button>
+                <button class="btn add-btn" type="submit">➕ Thêm Môn học</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<div class="modal-backdrop" *ngIf="isEditModalOpen" (click)="closeEditModal()"></div>
+
+<div class="modal" [class.open]="isEditModalOpen">
+    <div class="modal-content">
+        <h3>💾 Cập nhật Môn học: {{ editFormModel.ma_hoc_phan }}</h3>
+        
+        <form (ngSubmit)="submitEditForm()">
+            <div class="form-row">
+                <input [(ngModel)]="editFormModel.ma_hoc_phan" name="edit_ma_hoc_phan" placeholder="Mã học phần" required [disabled]="true" />
+                <input [(ngModel)]="editFormModel.ten" name="edit_ten" placeholder="Tên môn học" required />
+                <input [(ngModel)]="editFormModel.so_tin_chi" name="edit_so_tin_chi" type="number" placeholder="Số tín chỉ" required />
+            </div>
+            
+            <div class="form-row">
+                <select [(ngModel)]="editFormModel.khoi" name="edit_khoi" required>
+                    <option value="Đại cương">Đại cương</option>
+                    <option value="Cơ sở ngành">Cơ sở ngành</option>
+                    <option value="Chuyên ngành">Chuyên ngành</option>
+                </select>
+                <select [(ngModel)]="editFormModel.loai" name="edit_loai" required>
+                    <option value="Bắt buộc">Bắt buộc</option>
+                    <option value="Tự chọn">Tự chọn</option>
+                </select>
+                <input [(ngModel)]="editFormModel.hoc_ky" name="edit_hoc_ky" type="number" placeholder="Học kỳ" required />
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn cancel-btn" (click)="closeEditModal()">Hủy bỏ</button>
+                <button class="btn add-btn" type="submit">Lưu Cập nhật</button>
+            </div>
+        </form>
+    </div>
+</div>

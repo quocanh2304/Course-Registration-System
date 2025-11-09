@@ -1,0 +1,113 @@
+/* DKMH_Frontend/src/app/features/admin/departments/admin-departments.component.css */
+
+/* ===== CONTENT WRAPPER ===== */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===== PAGE HEADER (Tiêu đề + Nút) ===== */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.page-header h2 {
+  color: #0d47a1;
+}
+
+/* ===== FILTER BAR ===== */
+.filter-bar input {
+  width: 300px;
+  padding: 10px;
+  border: 1px solid #bbdefb;
+  border-radius: 8px;
+  margin-bottom: 5px; /* Tạo khoảng cách với bảng */
+}
+
+/* ===== TABLE VÀ CONTAINER ===== */
+.table-container {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  font-size: 14px;
+}
+
+thead {
+  background-color: #e3f2fd;
+  color: #0d47a1;
+}
+
+/* ===== FORM CONTAINER ===== */
+.form-container {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  font-weight: 500;
+  color: #0d47a1;
+  margin-bottom: 5px;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #bbdefb;
+  border-radius: 8px;
+}
+
+/* ===== BUTTON CHUNG VÀ CỤ THỂ ===== */
+.btn {
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s;
+  color: white; /* Đảm bảo chữ trắng cho các nút thao tác */
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.add-btn {
+  background-color: #64b5f6;
+}
+
+.edit-btn {
+  background-color: #ffd54f;
+  color: #333; /* Màu chữ đen cho nút vàng */
+}
+
+.delete-btn {
+  background-color: #ef5350;
+}
+
+.submit-btn {
+  background-color: #2e7d32;
+  padding: 10px 20px;
+}

@@ -1,0 +1,178 @@
+<div class="register-wrapper">
+  <div class="register-container">
+    <!-- Thông tin sinh viên -->
+    <div class="student-info-box">
+      <div class="student-left">
+        <p class="greeting">Xin chào!</p>
+        <h3>Đặng Quốc Anh</h3>
+        <p><b>Giới tính:</b> Nam</p>
+        <p><b>MSSV:</b> 2001220167</p>
+        <p><b>Trạng thái:</b> Đang học</p>
+      </div>
+      <div class="student-right">
+        <img src="assets/avatar.png" alt="Sinh viên" class="student-photo" />
+        <p class="info-text">
+          THÔNG TIN SINH VIÊN<br />
+          ĐĂNG KÝ HỌC PHẦN
+        </p>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <div class="register-header">
+      <h2>ĐĂNG KÝ MÔN HỌC TỰ CHỌN</h2>
+      <div class="register-options">
+        <label>Học kỳ:</label>
+        <select [(ngModel)]="hoc_ky" (change)="loadAll()">
+          <option value="2025.1">HK1 (2025 - 2026)</option>
+          <option value="2024.2">HK2 (2024 - 2025)</option>
+        </select>
+        <label><input type="radio" name="type" checked /> Học mới</label>
+        <label><input type="radio" name="type" /> Học lại</label>
+        <label><input type="radio" name="type" /> Học cải thiện</label>
+      </div>
+    </div>
+
+    <!-- Thông báo -->
+    <div *ngIf="message" class="alert-box">
+      {{ message }}
+    </div>
+
+    <!-- Danh sách môn học tự chọn -->
+    <div class="register-section">
+      <h3>DANH SÁCH MÔN HỌC TỰ CHỌN PHÙ HỢP</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Mã Môn</th>
+              <th>Tên Môn</th>
+              <th>Tín chỉ</th>
+              <th>Học kỳ</th>
+              <th>Tiên quyết</th>
+              <th>Sĩ số</th>
+              <th>Trạng thái</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let mon of electives; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ mon.ma_mon }}</td>
+              <td>{{ mon.ten_mon }}</td>
+              <td>{{ mon.tc }}</td>
+              <td>{{ mon.hoc_ky }}</td>
+              <td>
+                <ng-container *ngIf="mon.prerequisites?.length; else noPre">
+                  {{ mon.prerequisites.join(', ') }}
+                </ng-container>
+                <ng-template #noPre>-</ng-template>
+              </td>
+              <td>
+                {{ mon.seats_registered || 0 }}/{{ mon.seats_total || 50 }}
+              </td>
+              <td>
+                <span
+                  [ngClass]="{
+                    'status-success': canRegister(mon).ok,
+                    'status-error': !canRegister(mon).ok
+                  }"
+                  >{{ canRegister(mon).ok ? 'Có thể đăng ký' : canRegister(mon).reason }}</span
+                >
+              </td>
+              <td>
+                <button
+                  class="btn orange"
+                  [disabled]="!canRegister(mon).ok"
+                  (click)="register(mon)"
+                >
+                  {{ canRegister(mon).ok ? 'Đăng ký' : 'Không khả dụng' }}
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="electives.length === 0">
+              <td colspan="9" class="no-data">Không tìm thấy môn học tự chọn</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Danh sách đang đăng ký -->
+    <div class="register-section">
+      <h3>MÔN HỌC PHẦN ĐANG CHỜ XÁC NHẬN</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Mã Môn</th>
+              <th>Mã LHP</th>
+              <th>Trạng thái</th>
+              <th>Hành động</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let dk of pendingCourses; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ dk.ma_mon }}</td>
+              <td>{{ dk.ma_lop_hp }}</td>
+              <td><span class="status pending">{{ dk.trang_thai }}</span></td>
+              <td>
+                <button class="btn orange" (click)="confirm(dk.ma_mon)">Xác nhận</button>
+                <button class="btn gray" (click)="cancel(dk.ma_mon)">Hủy</button>
+              </td>
+            </tr>
+            <tr *ngIf="pendingCourses.length === 0">
+              <td colspan="5" class="no-data">Chưa có môn học đang đăng ký</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Danh sách đã hoàn tất -->
+    <div class="register-section">
+      <h3>MÔN HỌC PHẦN ĐÃ HOÀN TẤT ĐĂNG KÝ</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Mã Đăng ký</th>
+              <th>Mã Môn</th>
+              <th>Mã LHP</th>
+              <th>Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let dk of completedCourses; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ dk.ma_dk }}</td>
+              <td>{{ dk.ma_mon }}</td>
+              <td>{{ dk.ma_lop_hp }}</td>
+              <td><span class="status done">{{ dk.trang_thai }}</span></td>
+            </tr>
+            <tr *ngIf="completedCourses.length === 0">
+              <td colspan="5" class="no-data">Chưa có môn học hoàn tất</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tổng kết -->
+    <div class="summary-box">
+      <p><b>Tổng tín chỉ hiện tại:</b> {{ getCurrentCredits() }} / {{ creditLimit }}</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>
+        © 2025 Trường Đại học Công Thương TP.HCM | Địa chỉ: 140 Lê Trọng Tấn, Q.
+        Tân Phú | Điện thoại: (028) 38168319
+      </p>
+    </footer>
+  </div>
+</div>
